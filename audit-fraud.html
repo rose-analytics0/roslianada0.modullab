@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit & Fraud | Ruang Modul</title><meta name="description" content="Modul HTML interaktif tentang audit, risiko, dan deteksi fraud.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">Ruang Modul</a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav aria-label="Kategori"><ul id="menu"><li><a href="index.html">Home</a></li><li><a href="audit-fraud.html" aria-current="page">Audit &amp; Fraud</a></li></ul></nav></div></header>
+<main>
+<div class="page"><div class="wrap">
+<h1>Audit &amp; Fraud</h1><p class="sub">Interactive HTML Learning Modules</p>
+<p class="lead">Modul HTML buatan sendiri yang mengubah topik profesional dan teknis menjadi materi belajar berbasis web yang terstruktur dan interaktif. Setiap modul dirancang agar konsep yang rumit lebih mudah dijelajahi lewat isi yang tertata, navigasi yang intuitif, elemen interaktif, dan penjelasan yang praktis.</p>
+</div></div>
+<section class="pale"><div class="wrap">
+<h2>Tiga tahap belajar</h2>
+<p class="intro">Modul boleh dibuka dalam urutan apa saja. Tapi kalau kamu baru mulai, urutan ini terasa paling natural: kenali dulu cara auditor berpikir, pahami cara auditor memilih apa yang diperiksa, lalu lihat bagaimana data membantu menemukan fraud.</p>
+<div class="step">
+<div><h3>Dasar audit</h3><p>Apa yang dikerjakan auditor sehari-hari, dan bagaimana pemeriksaan diarahkan ke area yang paling berisiko.</p></div>
+<div><h3>Risiko dan ketahanan</h3><p>Risiko siber di sektor keuangan dilihat dari kacamata internal audit dan komite audit.</p></div>
+<div><h3>Fraud analytics</h3><p>Dari metrik yang sering disalahpahami, ke cerita data transaksi, sampai dashboard pemantauan.</p></div>
+</div></div></section>
+<section><div class="wrap">
+<h2>Enam modul</h2>
+<p class="intro">Pilih kelompok topik, lalu buka isi tiap modul sebelum masuk, supaya kamu tahu apa yang akan dibahas.</p>
+<div class="filters" role="group" aria-label="Saring modul">
+<button class="chip" data-f="all" aria-pressed="true">Semua</button><button class="chip" data-f="dasar" aria-pressed="false">Dasar audit</button><button class="chip" data-f="risiko" aria-pressed="false">Risiko dan ketahanan</button><button class="chip" data-f="fraud" aria-pressed="false">Fraud analytics</button></div>
+<p class="count" id="count" aria-live="polite"></p><div id="list"></div>
+</div></section></main>
+<footer><div class="wrap"><span>© 2026 Rosliana Dwi Astuti. All rights reserved.</span><span>Tangerang Selatan, Indonesia</span></div></footer>
+<script src="assets/site.js"></script>
+<script>
+/* Ganti nilai url bila modul disimpan di alamat GitHub Pages yang berbeda. */
+const MODULES=[
+{cat:'dasar',title:'Yuk Kenalan Audit Keuangan',src:'Disusun dari materi Pre-Event Bootcamp bersama Arly Leonard Manafe',url:'modules/financial-audit-intro.html',
+ d:'Apa sebenarnya yang dikerjakan auditor setiap hari? Modul ini mengajak pemula berjalan dari dunia kerja auditor, pola pikir skeptis, alur dasar audit, sampai cara membaca tanda-tanda fraud.',
+ tags:['Kuis','Glosarium','Bab yang bisa dibuka','IIA Standards','ACFE','ISA 240'],
+ toc:['Introduction to Financial Audit','Dunia Kerja Auditor','Audit Mindset','Basic Audit Process','Fraud Awareness','Uji Pemahaman','Glosarium Istilah']},
+{cat:'dasar',title:'Risk Based Audit: Mengaudit Berdasarkan Apa yang Paling Bisa Merugikan',src:'Berdasarkan webinar Lis Suryani, diselenggarakan Unlock Indonesia',url:'modules/risk-based-audit.html',
+ d:'Seluruh materi dirangkai dengan satu analogi: perjalanan mobil. Audit biasa menservis semua kendaraan sama rata, sedangkan audit berbasis risiko memeriksa lebih dulu kendaraan yang paling sering dipakai dan paling rawan rusak.',
+ tags:['Kuis dengan kunci jawaban','Glosarium','COSO ERM','Three Lines of Defense'],
+ toc:['Memahami risiko dan proses risk assessment','Pendekatan Risk Based Auditing dan dilema auditor','Risk Based Auditing dibanding metodologi lama','Perencanaan audit dan kriteria penilaian temuan','Tiga lini pertahanan dan 8 komponen COSO ERM','Perubahan framework COSO','Membangun risk aware enterprise','Uji pemahaman dan kunci jawaban']},
+{cat:'risiko',title:'Strategi Ketahanan Siber di Industri Jasa Keuangan, Perspektif Internal Audit',src:'Berdasarkan sesi 3 webinar OJK Institute oleh Agustinus Nicholas L. Tobing, IIA Indonesia',url:'modules/cyber-resilience.html',
+ d:'Risiko siber bukan lagi urusan tim IT saja, tapi risiko bisnis yang memengaruhi operasional dan kepercayaan publik. Modul ini membahas pergeseran dari security ke resilience, tiga pilar IIA Cybersecurity Topical Requirement, dan studi kasus cloud pada bank.',
+ tags:['Kuis','Glosarium','Studi kasus','IIA Cybersecurity Topical Requirement 2025'],
+ toc:['Mengapa sektor keuangan jadi target utama','Dari security menuju resilience','Tiga pilar IIA Cybersecurity Topical Requirement','Cloud bukan pilihan opsional','Studi kasus kapabilitas cloud pada bank','Lima aksi strategis dan tiga pesan utama','Uji pemahaman']},
+{cat:'fraud',title:'Audit dan Data Insight Journey, Sesi 1: Audit, Data Analytics, dan Fraud Detection',src:'Modul interaktif karya sendiri',url:'modules/sesi-1-audit-data-analytics-fraud.html',
+ d:'Mengapa akurasi model bisa menipu, dan metrik apa yang lebih jujur? Sesi pembuka ini menyusun fondasi: cara kerja fraud detection, confusion matrix, AUC-ROC, dan perbedaan cara berpikir auditor dengan data analyst.',
+ tags:['Kuis','Glosarium','Confusion Matrix','AUC-ROC'],
+ toc:['Mengapa data analytics penting dalam audit','Apa yang membuat fraud detection berbeda','Mengukur model: kenapa akurasi menipu','Metrik yang lebih jujur','Auditor dan data analyst: dua cara berpikir','Dari anomali ke bukti','Uji pemahaman']},
+{cat:'fraud',title:'Dari Data ke Keputusan: Membaca Risiko Fraud lewat Mata Auditor',src:'Audit dan Data Insight Journey, Sesi 2, berbasis studi dengan dataset PaySim',url:'modules/sesi-2-dari-data-ke-keputusan.html',
+ d:'Studi fraud detection yang sama, tapi kali ini dibaca sebagai latihan berpikir audit berbasis risiko, bukan tugas data science. Alurnya: pemahaman data, pola risiko, machine learning, lalu bagaimana skor risiko berubah menjadi keputusan audit.',
+ tags:['Kuis singkat','Glosarium','GIAS 2025','SA 520'],
+ toc:['Ketika sampling tidak lagi cukup','Data yang perlu dipercaya dulu','Ke mana risiko fraud bersembunyi','Saat machine learning masuk ke ruang audit','Di balik angka akurasi','Dari skor risiko ke keputusan audit','Kuis singkat']},
+{cat:'fraud',title:'Fraud Detection Monitoring',src:'Dashboard berbasis dataset PaySim',url:'modules/fraud-detection-monitoring.html',
+ d:'Dashboard untuk auditor yang ingin melihat sendiri dampak sebuah keputusan. Ada simulasi threshold interaktif yang bisa digeser, dilengkapi profil risiko transaksi, performa model, dan tindak lanjut audit.',
+ tags:['Simulasi threshold interaktif','Grafik','Standar referensi'],
+ toc:['Business understanding: mobile money','Perspektif akuntansi','Ringkasan eksekutif','Profil risiko transaksi','Performa model','Simulasi threshold interaktif','Tindak lanjut audit','Standar referensi']}
+];
+const list=document.getElementById('list'),count=document.getElementById('count');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+MODULES.forEach((m,i)=>{
+ const el=document.createElement('article');el.className='mod';el.dataset.cat=m.cat;
+ el.innerHTML='<div class="no" aria-hidden="true">'+(i+1)+'</div><div><h3>'+esc(m.title)+'</h3><p class="meta">'+esc(m.src)+'</p><p class="d">'+esc(m.d)+'</p><ul class="tags">'+m.tags.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><details><summary>Lihat isi modul</summary><ol>'+m.toc.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details></div><a class="go" href="'+m.url+'" target="_blank" rel="noopener">Buka modul</a>';
+ list.appendChild(el);
+});
+function apply(f){let n=0;list.querySelectorAll('.mod').forEach(el=>{const s=f==='all'||el.dataset.cat===f;el.hidden=!s;if(s)n++});
+ count.textContent='Menampilkan '+n+' dari '+MODULES.length+' modul';
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));}
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>apply(c.dataset.f)));
+apply('all');
+</script></body></html>
